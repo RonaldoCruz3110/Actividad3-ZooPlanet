@@ -1,0 +1,36 @@
+﻿@model Actividad3_ZooPlanet.Models.ViewModels.ClasesViewModel
+@{
+    Layout = "Layout";
+}
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-back">← Volver al Inicio</a>
+
+<h2 class="section-title">Especies de @Model.Clase?.Nombre</h2>
+
+<section class="species-table">
+    <table>
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Especie</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var especie in Model.Especies)
+            {
+                <tr>
+                    <td>
+                        <img src="~/especies/@(especie.Id).jpg" alt="@especie.Especie" width="150" />
+                    </td>
+                    <td>
+                        <strong>@especie.Especie</strong>
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Detalles", "Home", new { id = especie.Id })" class="species-link">Ver detalles →</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

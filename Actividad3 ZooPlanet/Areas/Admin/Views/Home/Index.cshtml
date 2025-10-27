@@ -1,0 +1,39 @@
+﻿@model Actividad3_ZooPlanet.Areas.Admin.Models.AdminEspeciesViewModel.IndexAdminEspeciesViewModel
+
+@{
+    Layout = "~/Views/Shared/LayoutAdmin.cshtml"; // Tu layout de admin
+    ViewBag.Title = "Administrador - ZooPlanet";
+}
+
+<main class="admin-main">
+    <article class="admin-card">
+        <h2 class="admin-title">Gestión de Especies</h2>
+
+        <table class="species-table">
+            <thead>
+                <tr>
+                    <th>Especie</th>
+                    <th>Clase</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var especie in Model.Especies)
+                {
+                    <tr>
+                        <td>@especie.Especie</td>
+                        <td>@especie.Clase</td>
+                        <td class="actions-cell">
+                            <a href="@Url.Action("Editar", "Home", new { area = "Admin", id = especie.Id })" class="action-btn btn-primary">Editar</a>
+                            <a href="@Url.Action("Eliminar", "Home", new { area = "Admin", id = especie.Id })" class="action-btn btn-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <section class="btn-group">
+            <a href="@Url.Action("Agregar", "Home", new { area = "Admin" })" class="btn btn-success">Agregar Nueva Especie</a>
+        </section>
+    </article>
+</main>

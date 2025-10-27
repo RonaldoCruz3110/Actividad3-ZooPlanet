@@ -1,0 +1,53 @@
+﻿@using Actividad3_Zooplanet.Models.Viewmodels
+@inject Actividad3_Zooplanet.Services.ClasesService ClasesService
+@{
+    var clasesMenu = ClasesService.ObtenerClases();
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - ZooPlanet</title>
+    <link rel="stylesheet" href="~/StyleSheet.css" />
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1 class="logo">
+                <a href="@Url.Action("Index", "Home")"><b>Zoo</b>Planet</a>
+            </h1>
+
+            <nav>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Home")">Home</a></li>
+                    <li>
+                        <a href="#">Clasificación</a>
+                        <ul>
+                            @foreach (var clase in clasesMenu)
+                            {
+                                <li><a href="@Url.Action("Clases", "Home", new { nombre = clase.Nombre })">@clase.Nombre</a></li>
+                            }
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Index", "Home", new { area = "Admin" })">Administrador</a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>Programación Web. Unidad 3. | ZooPlanet © @DateTime.Now.Year</p>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
